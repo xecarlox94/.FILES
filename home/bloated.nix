@@ -6,55 +6,6 @@
   # FIX: how to setup monitors
   # https://mynixos.com/nixpkgs/option/services.xserver.xrandrHeads
 
-  # move this to stylix module
-  stylix = {
-    enable = true;
-
-    image = ../assets/wallpapers/iceland.jpg;
-    imageScalingMode = "fill";
-
-    polarity = "dark";
-
-    opacity = {
-      applications = 0.9;
-      desktop = 0.9;
-      popups = 0.9;
-      terminal = 0.9;
-    };
-
-    targets = {
-      nixvim.enable = false;
-      emacs.enable = false;
-      vscode.enable = false;
-      firefox.profileNames = [ "default" ];
-    };
-
-    fonts = {
-
-      serif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Serif";
-      };
-
-      sansSerif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Sans";
-      };
-
-      monospace = {
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Nerd Font";
-
-      };
-
-      emoji = {
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Nerd Font";
-      };
-    };
-  };
-
-  fonts.fontconfig.enable = true;
 
   home = {
 
@@ -270,13 +221,15 @@
       };
     };
 
-    doom-emacs = {
-      enable = true;
-      doomDir = ./doom.d;
-      # extraPackages = epkgs: [
-      # epkgs.proof-general
-      # ];
-    };
+    # FIX: add doom emacs
+    #
+    # doom-emacs = {
+    # enable = true;
+    # doomDir = ./doom.d;
+    # extraPackages = epkgs: [
+    # epkgs.proof-general
+    # ];
+    # };
 
     vscode = {
       enable = true;
@@ -308,6 +261,7 @@
     nushell = {
       enable = true;
       # FIX: need to configure it as the shell scripting platform of choice
+      loadSessionVariables = true;
     };
 
     rofi = {

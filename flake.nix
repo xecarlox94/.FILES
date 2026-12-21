@@ -20,10 +20,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-doom-emacs-unstraightened = {
-      url = "github:marienz/nix-doom-emacs-unstraightened";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # FIX: Emacs
+    # nix-doom-emacs-unstraightened = {
+    # url = "github:marienz/nix-doom-emacs-unstraightened";
+    # inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
@@ -67,7 +68,8 @@
 
               machineConfiguration
 
-              { nixpkgs.config.allowUnfree = true; }
+              # { nixpkgs.config.allowUnfree = true; }
+              inputs.stylix.nixosModules.stylix
 
               home-manager.nixosModules.home-manager
               {
@@ -85,9 +87,6 @@
                     # FIX: install nixvim as a standalone
                     inputs.nixvim.homeModules.nixvim
 
-                    inputs.nix-doom-emacs-unstraightened.homeModule
-
-                    inputs.stylix.homeModules.stylix
 
                     ./home
                   ];
