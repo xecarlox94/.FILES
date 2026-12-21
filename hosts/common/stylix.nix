@@ -15,10 +15,6 @@
       terminal = 0.9;
     };
 
-    targets = {
-      nixvim.enable = false;
-    };
-
     fonts = {
 
       serif = {

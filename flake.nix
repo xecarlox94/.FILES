@@ -17,7 +17,6 @@
 
     nixvim = {
       url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # FIX: Emacs
@@ -25,11 +24,6 @@
     # url = "github:marienz/nix-doom-emacs-unstraightened";
     # inputs.nixpkgs.follows = "nixpkgs";
     # };
-
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
   };
 
@@ -40,7 +34,6 @@
       self,
       nixpkgs,
       home-manager,
-      nixos-hardware,
       ...
     }@inputs:
     let
@@ -87,6 +80,10 @@
                     # FIX: install nixvim as a standalone
                     inputs.nixvim.homeModules.nixvim
 
+                    # this one??
+                    {
+                      stylix.targets.nixvim.enable = false;
+                    }
 
                     ./home
                   ];
@@ -114,7 +111,8 @@
 
       linuxServerMachines = [ ];
 
-      rPiMachines =
+      rPiMachines = [ ];
+      /*
         let
           mkRpi3 = { machineName, machineConfiguration }: {
             name = "rpi3-" + machineName;
@@ -141,6 +139,7 @@
             machineConfiguration = ./hosts/machines/rpi3/configuration.nix;
           }
         ];
+      */
 
       inherit (builtins) listToAttrs concatLists;
 

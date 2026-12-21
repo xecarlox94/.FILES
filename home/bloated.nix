@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 {
 
   # move this to the override function for the system configuration
@@ -231,9 +231,9 @@
     # ];
     # };
 
-    vscode = {
+    vscodium = {
       enable = true;
-      package = pkgs.vscodium;
+      # package = pkgs.vscodium;
       profiles.default = {
         extensions = with pkgs.vscode-extensions; [
           vscodevim.vim
@@ -390,7 +390,7 @@
     firefox = {
 
       enable = true;
-
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
       policies = {
         DisableFirefoxAccounts = true;
         DisableFirefoxStudies = true;

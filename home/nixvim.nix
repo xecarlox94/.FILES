@@ -16,6 +16,8 @@ in
 
     enable = true;
 
+    nixpkgs.useGlobalPackages = false;
+
     colorscheme = "desert";
 
     globals = {
@@ -348,24 +350,13 @@ in
           markdown_oxide.enable = true;
 
           bashls.enable = true;
-          dhall_lsp_server.enable = true;
-
-          gleam.enable = true;
-
-          nushell.enable = true;
 
           pyright.enable = true;
-
-          rescriptls.enable = true;
 
           html.enable = true;
           jsonls.enable = true;
 
-          sqls.enable = true;
-
           luau_lsp.enable = true;
-
-          postgres_lsp.enable = true;
         };
 
       };
@@ -402,8 +393,6 @@ in
     '';
 
     extraConfigVim = ''
-      "-------------------- SETTINGS
-
       " FIXES
       set noerrorbells
       set visualbell
