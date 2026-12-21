@@ -1,11 +1,15 @@
-{ pkgs, lib, config, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 {
 
   # move this to the override function for the system configuration
   #
   # FIX: how to setup monitors
   # https://mynixos.com/nixpkgs/option/services.xserver.xrandrHeads
-
 
   home = {
 
@@ -223,14 +227,13 @@
     };
 
     # FIX: add doom emacs
-    #
-    # doom-emacs = {
-    # enable = true;
-    # doomDir = ./doom.d;
-    # extraPackages = epkgs: [
-    # epkgs.proof-general
-    # ];
-    # };
+    doom-emacs = {
+      enable = true;
+      doomDir = ./doom.d;
+      # extraPackages = epkgs: [
+      # epkgs.proof-general
+      # ];
+    };
 
     vscodium = {
       enable = true;

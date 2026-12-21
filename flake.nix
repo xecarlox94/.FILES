@@ -20,10 +20,10 @@
     };
 
     # FIX: Emacs
-    # nix-doom-emacs-unstraightened = {
-    # url = "github:marienz/nix-doom-emacs-unstraightened";
-    # inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    nix-doom-emacs-unstraightened = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 
@@ -79,6 +79,7 @@
 
                     # FIX: install nixvim as a standalone
                     inputs.nixvim.homeModules.nixvim
+                    inputs.nix-doom-emacs-unstraightened.homeModule
 
                     # this one??
                     {
