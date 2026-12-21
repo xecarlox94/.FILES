@@ -83,6 +83,7 @@
                     # this one??
                     {
                       stylix.targets.nixvim.enable = false;
+                      stylix.targets.firefox.profileNames = [ "default" ];
                     }
 
                     ./home

@@ -45,6 +45,7 @@
       gcc
 
       tree
+      jq
 
       # qbittorrent
 
@@ -68,7 +69,7 @@
       # Signal, choose the best one
       # signal-desktop
       # gurk-rs
-      discord
+      # discord
 
       (pkgs.writeShellScriptBin "commit" ''
 
