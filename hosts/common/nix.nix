@@ -14,7 +14,7 @@ in
       min-free = oneGig;
       max-free = oneGig * 4;
       keep-outputs = false;
-      keep-derivations = true;
+      keep-derivations = false;
       auto-optimise-store = true;
     };
   };
