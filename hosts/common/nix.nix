@@ -1,10 +1,21 @@
 { ... }:
+let
+  oneGig = 1073741824;
+in
 {
   nix = {
     gc = {
       automatic = true;
-      options = "--delete-older-than 1d";
+      dates = "weekly";
+      options = "--delete-older-than 3d";
+      persistent = true;
     };
-    optimise.automatic = true;
+    settings = {
+      min-free = oneGig;
+      max-free = oneGig * 4;
+      keep-outputs = false;
+      keep-derivations = true;
+      auto-optimise-store = true;
+    };
   };
 }
